@@ -574,6 +574,23 @@ footer{border-top:1px solid var(--gold2);color:var(--mute)}
 .rleg i.v{border-top:2.5px solid #9c93b8!important;background:none!important}
 .kwa{font-style:normal;color:#f0897d;font-weight:700;margin:0 2px}
 .seclk{display:inline-block;margin:16px 0 0;padding:5px 14px;border-radius:999px;border:1px solid rgba(217,88,74,.55);color:#ffb3a8;font-size:13px}
+
+/* 모바일 가로 전체 화면 (2026-12-11) */
+.gfsbtn{display:none;width:100%;margin-top:16px;padding:14px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(180deg,#f1e2b4,#c2a467);color:#2a2530;font:700 16px var(--pixel);cursor:pointer}
+.gfsx,.gfsrot{display:none}
+@media (pointer:coarse) and (max-width:1000px){.gfsbtn{display:block}}
+body.gfs{overflow:hidden}
+body.gfs .gm{position:fixed;inset:0;z-index:9999;margin:0;background:#0c0b0d;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:8px;box-sizing:border-box;align-items:stretch;height:100dvh}
+body.gfs .gdev{display:grid;grid-template-columns:auto 150px;gap:10px;align-items:center;padding:8px;border-radius:22px;height:calc(100dvh - 16px);box-sizing:border-box}
+body.gfs .gscr{height:calc(100dvh - 36px);width:auto;aspect-ratio:1}
+body.gfs .gbtns{grid-template-columns:1fr;margin-top:0;gap:6px}
+body.gfs .gbtns button{min-height:0;height:calc((100dvh - 36px - 30px)/6);max-height:46px}
+body.gfs .gstat{overflow:auto;padding-top:48px;box-sizing:border-box;height:calc(100dvh - 16px);gap:8px;padding-right:2px}
+body.gfs .gcol{padding:8px 12px;border-radius:14px;font-size:14px}
+body.gfs .gcol h4{margin-bottom:4px;font-size:15px}
+body.gfs .gfsx{display:block;position:fixed;right:10px;top:10px;z-index:10001;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(12,11,13,.85);color:#f3e4bf;font-size:20px;cursor:pointer}
+body.gfs .bgm{display:none}
+@media (orientation:portrait){body.gfs .gfsrot{display:grid;position:fixed;inset:0;z-index:10000;place-items:center;background:#0c0b0d;color:#f3e4bf;font:700 18px var(--pixel);text-align:center;padding:30px}}
 </style>
 </head>
 <body>
@@ -708,9 +725,19 @@ footer{border-top:1px solid var(--gold2);color:var(--mute)}
 <div class="sec" id="w-sealed"><h2>봉인 기록</h2><p class="spoil">해당 기록엔 스포일러가 포함되어 있습니다.</p>
 <div class="vault">
 <div class="vh"><span>대외비</span></div>
-<div class="lock"><span class="seal">對外<br>秘</span><p>성장 조건과 여의원이 감추는 모든 것들, 그리고 그 누구도 알지 못하는 용의 진실.</p><button class="btn red" id="unseal">봉인 해제하기</button></div>
+<div class="lock"><span class="seal">對外<br>秘</span><p>성장 조건과 호명 조건, 여의원이 감추는 모든 것들, 그리고 그 누구도 알지 못하는 용의 진실.</p><button class="btn red" id="unseal">봉인 해제하기</button></div>
 <div class="vbody">
 <div class="card"><h3 style="margin-bottom:8px">성장 조건</h3><div class="scroll"><table class="tbl" id="grow"></table></div></div>
+<div class="card"><h3 style="margin-bottom:8px">호명 조건</h3>
+<p class="muted" style="margin:0 0 10px">하나만 해도, 그 자리에서 호명이 시작된다. 쌍둥이는 각자 따로 부른다.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>#</th><th>‘엄마’라 불리는 순간</th></tr></thead><tbody>
+<tr><td>1</td><td><b>위기에서 아룡을 지킨다</b></td></tr>
+<tr><td>2</td><td><b>재우기 전 이마에 굿나잇 키스</b></td></tr>
+<tr><td>3</td><td><b>아룡을 위해 다친다</b></td></tr>
+<tr><td>4</td><td><b>떠나지 않겠다고 약속한다</b></td></tr>
+<tr><td>5</td><td><b>아룡을 위해 규칙을 어긴다</b></td></tr>
+</tbody></table></div>
+<p style="margin:10px 0 0;color:var(--red)">불린 순간부터 당신은 그 아이의 여의주다.</p></div>
 <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><span class="gem red">託</span><div><span class="muted" style="font-size:15px">두 번째 신탁</span><div style="font:800 clamp(24px,3vw,32px) 'Nanum Myeongjo',serif;color:var(--red)">“어미를 데려간다.”</div><p style="margin:6px 0 0">해당 신탁은 은폐되었다.</p></div></div>
 <div class="card"><h3 style="margin-bottom:12px">용의 진짜 일생</h3>
 <div class="evo"><div class="card"><h4>뱀</h4><p>여의원 안 접근금지구역(부화지)에서 부화. 형체가 흐릿하다. 100년 뒤 이무기가 되면 여의관이 배정된다.</p></div><div class="card"><h4>이무기</h4><p>형체가 뚜렷하나 가끔 흐려진다. 뱀 시절 기억이 흐릿하다. 축복 불가.<br><b>아룡 = 이무기</b></p></div><div class="card"><h4>용</h4><p>제물을 삼켜 인간계의 실체를 얻은 완성체. 축복 가능.</p></div></div></div>
@@ -724,7 +751,7 @@ footer{border-top:1px solid var(--gold2);color:var(--mute)}
 <div class="card"><h3 style="margin-bottom:6px">여의원의 진실</h3><p class="muted" style="font-size:15px;margin-bottom:14px">알려진 것과 실제</p>
 <div class="vs2">
 <div class="vh2"><span></span><span>알려진 것</span><span class="r">실제</span></div>
-<div class="vr"><b>용의 기원</b><span><p>하늘에서 내려온다</p></span><span class="r"><p>용은 본래 <b>자연 발생</b>한다. <b>원장 정무현</b>이 자연 발생 이무기를 주워 키운 것이 시작이고, 이후 성룡을 만들려고 <b>뱀을 골라 키워</b> 왔다.</p></span></div>
+<div class="vr"><b>용의 기원</b><span><p>하늘에서 내려온다</p></span><span class="r"><p>용은 본래 <b>자연 발생</b>한다. <b>원장 정무현</b>이 자연 발생 이무기를 주워 키운 것이 시작이고(그 이무기는 용이 되지 못하고 재앙이 될 뻔했다), 이후 성룡을 만들려고 <b>뱀을 골라 키워</b> 왔다.</p></span></div>
 <div class="vr"><b>여의관 양성</b><span><p>재앙 방지</p></span><span class="r"><p><b>축복을 쓰기 위해</b> 여의관을 길러 낸다. 그러나 <b>그의 진짜 목적은 따로 있다.</b></p></span></div>
 <div class="vr"><b>환향</b><span><p>명예퇴직해 고향으로 돌아간다</p></span><span class="r"><p><b>용에게 먹힌 여의관</b>을 명예퇴직으로 덮은 것이다.</p></span></div>
 <div class="vr"><b>호명 실패</b><span class="q"><p>알려지지 않음</p></span><span class="r"><p>호명하지 않은 이무기는 <b>실패작으로 봉인</b>되고, 쓸모가 없으면 <b>사살</b>된다. 담당 여의관은 <b>문책</b>받는다.</p></span></div>
@@ -777,6 +804,9 @@ footer{border-top:1px solid var(--gold2);color:var(--mute)}
  <div class="gmc bad"><h4>게임 오버</h4><ul class="gover"><li><span>허기 100</span>잡아먹힘</li><li><span>애정 0</span>문책 · 해임</li></ul>
   <p class="gnote">‘엄마’라고 불리지 못한 채 다 키우면…?</p></div>
 </div></details>
+<button class="gfsbtn" id="gFs">가로 전체 화면으로 플레이</button>
+<div class="gfsrot"><div>📱↻<br><br>폰을 가로로 돌려 주세요</div></div>
+<button class="gfsx" id="gFsX" aria-label="전체 화면 끄기">✕</button>
 <div class="gm" id="gm">
  <div class="gdev">
   <div class="gscr">
@@ -887,11 +917,11 @@ const CH=[
 {m:'靑',name:'운원',role:'청룡 · 성룡 · 남',col:'#6fc2d8',one:'차분한 얼굴로 비밀을 숨기고, 은근히 유혹한다.',
  look:[['백발','#f1f3f2'],['벽안','#3f7fc4']],tags:['차분함','비밀','은근한 유혹'],
  about:[['성격',['차분','비밀 숨김','은근한 유혹']],['정체',['청룡','여의원에 머무는 성룡']],['당신에게',['담당 겸임 요구 가능']],['관심의 예',['쌍둥이를 위한 거래','그가 먹은 인간 정보 수집']]],
- sec:[['본성',['인간 = 먹이이자 장난감']],['원장과',['원장을 이무기로 만들어 살려 줌','원장을 살려 준 대가로 여의관을 주기적으로 배정받아 가지고 놂']],['과거',['사랑한 인간을 먹고 성룡이 됨','승천 대신 인간계 잔류']],['특징',['보통 성룡은 인간을 먹지 않으나, 운원은 관심을 식욕으로 치환']],['배정된 여의관',['일부만 먹음','축복으로 치료','기억 삭제']]]},
+ sec:[['본성',['인간 = 먹이이자 장난감']],['원장과',['원장이 키운 이무기가 재앙이 되는 것을 막음','원장이 다시 먹히지 않도록 이무기로 만들어 살려 줌','원장을 살려 준 대가로 여의관을 주기적으로 배정받아 가지고 놂']],['과거',['사랑한 인간을 먹고 성룡이 됨','승천 대신 인간계 잔류','원장이 이무기를 키우던 때 이미 성룡']],['특징',['보통 성룡은 인간을 먹지 않으나, 운원은 관심을 식욕으로 치환']],['배정된 여의관',['일부만 먹음','축복으로 치료','기억 삭제']]]},
 {m:'院',name:'정무현',role:'여의원장 · 남',col:'#d9584a',one:'규율을 앞세우고, 악을 선으로 포장한다.',
  look:[['흑발','#141414'],['흑안','#141414']],tags:['규율 중시','이기적','선으로 포장한 악'],
  about:[['성격',['규율 중시','이기적','선으로 포장한 악']],['선으로 포장',['명분을 위해서라면 무엇이든']]],
- sec:[['과거',['자연 발생 이무기를 처음 주워 키웠으나 삼켜지기 싫었던 무현은 수백 년 전 운원과 계약하여 이무기가 됨']],['정체',['아무도 사랑한 적 없음','용이 되지 못한 성체 이무기']],['욕망',['용이 되고 싶으나 약점이 싫어 사랑 거부 중','사랑 없이 용이 되는 방법을 찾는 중']],['목적',['다른 용들의 사랑·완성을 관찰','수백 년째 용이 되는 다른 방법을 모색 중']],['여의원이란',['그의 실험실','여의관의 죽음 = 데이터']]]},
+ sec:[['과거',['자연 발생 이무기를 처음 주워 키움','그 이무기는 용이 되지 못하고 재앙이 될 뻔함 → 성룡 운원이 막음','다시 먹히지 않으려 운원과 계약하여 이무기가 됨']],['정체',['아무도 사랑한 적 없음','용이 되지 못한 성체 이무기']],['욕망',['용이 되고 싶으나 약점이 싫어 사랑 거부 중','사랑 없이 용이 되는 방법을 찾는 중']],['목적',['다른 용들의 사랑·완성을 관찰','수백 년째 용이 되는 다른 방법을 모색 중']],['여의원이란',['그의 실험실','여의관의 죽음 = 데이터']]]},
 {m:'汝',name:'당신',role:'플레이어 · 9급 여의관',col:'#d9584a',one:'교육생이었다. 쌍둥이가 당신을 고르기 전까지는.',
  look:[],tags:['9급 여의관','쌍둥이 담당','1인 2마리'],
  about:[['신분',['교육생 → 9급 여의관','강제 승급']],['계기',['쌍둥이가 기존 담당 거부','당신에게 보호 요구']],['호칭',['호명 전 ‘여의관’','호명 후 ‘엄마’']]]}
@@ -1059,5 +1089,21 @@ renderPeople();applySeal();route();
  else if(G.over>=2){log('');$('gEndT').innerHTML=ENDT[G.over];$('gEnd').classList.add('on');if(G.over!==3)scr.classList.add('static')}
  setBg(PIC[grp(Math.min(G.p.b.st,G.p.w.st))],1);draw()}
 </script>
-</body>
+
+<script>
+(function(){
+const b=document.body,fs=document.getElementById('gFs'),x=document.getElementById('gFsX');
+const mobile=()=>matchMedia('(pointer:coarse) and (max-width:1000px)').matches||matchMedia('(pointer:coarse) and (max-height:600px)').matches;
+async function enter(){b.classList.add('gfs');try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)await el.requestFullscreen({navigationUI:'hide'});else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(e){}
+ try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){}}
+function leave(){b.classList.remove('gfs');try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+ try{if(document.fullscreenElement)document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch(e){}}
+fs.onclick=enter;x.onclick=leave;
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&b.classList.contains('gfs'))leave()});
+addEventListener('hashchange',()=>{if(location.hash!=='#game'&&b.classList.contains('gfs'))leave()});
+// 폰에서 미니게임에 들어온 뒤 첫 터치 때 자동으로 가로 전체 화면 전환
+let asked=false;
+document.getElementById('gm').addEventListener('pointerdown',e=>{if(asked||!mobile()||b.classList.contains('gfs'))return;asked=true;enter()},true);
+})();
+</script></body>
 </html>
