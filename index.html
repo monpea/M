@@ -770,7 +770,7 @@ footer{border-top:1px solid var(--gold2);color:var(--mute)}
 <div class="gmgrid">
  <div class="gmc"><h4>하는 법</h4><ol class="gsteps"><li><b>1</b>아래에서 행동 고르기</li><li><b>2</b>화면 속 아이 누르기</li><li><b>3</b>22:00엔 ‘재우기’ → 다음 날 아침</li></ol>
   <p class="gnote">왼쪽 흑룡 · 오른쪽 백룡</p></div>
- <div class="gmc"><h4>행동 효과</h4><table class="gtbl"><thead><tr><th></th><th>허기</th><th>애정</th><th>성장</th></tr></thead><tbody><tr><th>먹이기</th><td class="up">▼▼</td><td class="up">▲</td><td class="up">▲</td></tr><tr><th>쓰다듬기</th><td class="no">·</td><td class="up">▲</td><td class="up">▲</td></tr><tr><th>놀기</th><td class="dn">▲</td><td class="up">▲▲</td><td class="up">▲▲</td></tr><tr><th>씻기기</th><td class="no">·</td><td class="up">▲</td><td class="up">▲</td></tr><tr><th>검진</th><td class="dn">▲▲</td><td class="up">▲</td><td class="up">▲</td></tr><tr><th>교육하기</th><td class="no">·</td><td class="dn">▼▼</td><td class="up">▲▲</td></tr></tbody></table>
+ <div class="gmc"><h4>행동 효과</h4><table class="gtbl"><thead><tr><th></th><th>허기</th><th>애정</th><th>성장</th></tr></thead><tbody><tr><th>먹이기</th><td class="up">▼▼</td><td class="up">▲</td><td class="up">▲</td></tr><tr><th>쓰다듬기</th><td class="dn">▲</td><td class="up">▲</td><td class="up">▲</td></tr><tr><th>놀기</th><td class="dn">▲</td><td class="up">▲▲</td><td class="up">▲▲</td></tr><tr><th>씻기기</th><td class="dn">▲</td><td class="up">▲</td><td class="up">▲</td></tr><tr><th>검진</th><td class="dn">▲▲</td><td class="up">▲</td><td class="up">▲</td></tr><tr><th>교육하기</th><td class="dn">▲</td><td class="dn">▼▼</td><td class="up">▲▲</td></tr></tbody></table>
   <p class="gnote">한쪽만 돌보면 <b>다른 쪽 허기 ▲</b></p></div>
  <div class="gmc"><h4>일정표</h4><p class="gnote" style="margin-top:0">시간이 되면 <b>강제로 시행</b></p>
   <ul class="gchips"><li class="m">급식 · 허기 ▼</li><li class="e">교육 훈련 · 성장 ▲ 애정 ▼</li><li>외출 · 목욕 · 심야 · 애정 ▲</li><li class="e">조회 · 가끔 원장 호출</li></ul></div>
@@ -1014,7 +1014,7 @@ renderPeople();applySeal();route();
    if(q.h>=100){G.over=1;G.why=`${nm(k)}: “배고파… 엄마 삼킬게.”`;log(G.why);return}
    if(q.a<=0){G.over=1;G.why=`${nm(k)}의 애정이 바닥났다. 당신은 여의원의 문책을 받고 해임되었다.`;log(G.why,1);return}
    if(!q.call&&q.a>=100&&q.st>=1){q.call=1;log(`${nm(k)}가 처음으로 당신을 ‘엄마’라고 불렀다.`,1)}}}
- const ACT={feed:[-30,3,22],pat:[0,12,16],play:[8,16,26],bath:[2,10,20],check:[18,10,16],edu:[0,-14,30]};
+ const ACT={feed:[-30,3,22],pat:[4,12,16],play:[8,16,26],bath:[4,10,20],check:[18,10,16],edu:[5,-14,30]};
  /* 담당 여의관 일정표 */
  const SLOTS=[[0,'심야 대기',['sleep','pat']],[390,'기상 · 점검',['check']],[450,'첫 급식',['feed']],[540,'조회 · 일지',[]],[600,'교육 훈련',['play']],[750,'점심 급식',['feed']],[840,'외출 · 검진',['check','play']],[1020,'낮 일지',[]],[1080,'저녁 급식',['feed']],[1140,'목욕',['bath']],[1320,'재우기',['sleep']]];
  /* 일정표 = 그 시간대에 강제로 시행되는 일정 */
