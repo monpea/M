@@ -648,7 +648,7 @@ body.gfs .bgm{display:none}
 <div class="card key2"><div class="kh"><span class="gem">飢</span><div><h3>아룡은 늘 배고프다</h3><p>허기는 아룡의 본능. 자랄수록 더 커진다.</p></div></div>
 <div class="grow" id="hgrow"></div></div>
 <div class="card key2"><div class="kh"><span class="gem red">呼</span><div><h3>‘엄마’는 사랑의 시작</h3><p>아룡이 당신을 엄마라 부르는 것을 호명이라 한다. 그전까지 당신은 ‘여의관’.</p></div></div>
-<div class="call"><div class="cw"><div class="ava" id="cA"></div><span class="say">“여의관”</span><small>지금</small></div><div class="arr">호명<i></i></div><div class="cw"><div class="ava" id="cB"></div><span class="say red">“엄마”</span><small>사랑의 시작</small></div></div></div>
+<div class="call"><div class="cw"><div class="ava" id="cA"></div><span class="say">“여의관”</span><small>지금</small></div><div class="arr">호명<i></i></div><div class="cw"><div class="ava" id="cB"></div><span class="say red">“엄마”</span></div></div></div>
 </div></div>
 
 <div class="sec"><h2>목표</h2>
@@ -771,9 +771,11 @@ body.gfs .bgm{display:none}
 <div class="card true"><h3>진엔딩</h3>
 <div class="tq"><span>여의주</span><b>=</b><span class="x">사람</span><b>?</b></div>
 <p style="margin:0;text-align:center">여의주는 사람이 아니어도 된다. 사람 제물 말고는 시도된 적이 없어 아무도 모른다.</p>
+<p style="margin:10px 0 0;text-align:center;font-weight:700;color:var(--gold)">사랑은 연애 감정으로 제한되지 않는다.</p>
 <div class="steps"><div><b>조건 1</b>사랑의 완성</div><div><b>조건 2</b>허기가 극한일 때 스스로 본능을 이겨 냄</div><div><b>조건 3</b>당신에게 받은 물건을 스스로 골라 삼킴</div></div>
 <ol class="flow"><li>당신과 함께 부화지에 들어간다</li><li>뱀 시절 기억을 되찾는다</li><li>하늘의 목소리<br><b>“여의주는 사랑이 머문 것”</b></li><li>보물로 허기가 가라앉던 기억과 이어진다</li><li class="end">당신 대신 보물을 삼킬 수 있음을 깨닫는다</li></ol></div>
 </div>
+<div class="reseal" style="display:flex;justify-content:center;padding:8px 0 4px"><button class="btn red" id="reseal">봉인하기</button></div>
 </div></div>
 <div class="pager"><button class="btn" id="wPrev">◀ 이전</button><span class="pix" id="wNum"></span><button class="btn solid" id="wNext">다음 ▶</button></div>
 </section>
@@ -974,6 +976,7 @@ function renderRels(){const un=isUn(),by=n=>CH.find(c=>c.name===n);
 document.querySelectorAll('#cpages a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelectorAll('#cpages a').forEach(x=>{const on=x===a;x.classList.toggle('on',on);document.getElementById(x.dataset.to).classList.toggle('on',on)})});
 function applySeal(){renderDetail();renderRels()}
 $('#unseal').onclick=()=>{document.body.classList.add('unsealed');try{localStorage.setItem('dkem5-unsealed','1')}catch(e){}applySeal()};
+$('#reseal').onclick=()=>{document.body.classList.remove('unsealed');try{localStorage.removeItem('dkem5-unsealed')}catch(e){}applySeal();if(window.__bgmSync)setTimeout(window.__bgmSync,0);const s=document.getElementById('w-sealed');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})};
 try{if(localStorage.getItem('dkem5-unsealed'))document.body.classList.add('unsealed')}catch(e){}
 renderPeople();applySeal();route();
 }
